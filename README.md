@@ -6,6 +6,7 @@ Trang menu chung cho các trò chơi trí tuệ nhỏ của cả nhà: https://h
 - Sudoku: https://hplgames.github.io/sudoku/
 - Ô ăn quan: https://hplgames.github.io/o-an-quan/
 - Tháp Hà Nội: https://hplgames.github.io/thap-ha-noi/
+- Bi màu xếp hàng: https://hplgames.github.io/bi-mau-xep-hang/
 
 Mỗi trò chơi nằm trong kho riêng. Thêm trò mới: tạo kho mới, bật GitHub Pages, rồi thêm một thẻ vào `index.html` ở đây.
 
