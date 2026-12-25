@@ -7,6 +7,7 @@ Trang menu chung cho các trò chơi trí tuệ nhỏ của cả nhà: https://h
 - Ô ăn quan: https://hplgames.github.io/o-an-quan/
 - Tháp Hà Nội: https://hplgames.github.io/thap-ha-noi/
 - Bi màu xếp hàng: https://hplgames.github.io/bi-mau-xep-hang/
+- Cờ vua: https://hplgames.github.io/co-vua/
 
 Mỗi trò chơi nằm trong kho riêng. Thêm trò mới: tạo kho mới, bật GitHub Pages, rồi thêm một thẻ vào `index.html` ở đây.
 
