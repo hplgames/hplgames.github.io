@@ -25,6 +25,8 @@
     --bmx-bg: #efe9f6;
     --cv: #1d2f5e;
     --cv-bg: #cfddf0;
+    --gh: #0c7f83;
+    --gh-bg: #ffdfd6;
     --x: #ff5a36;
     --o: #1e88ff;
     --pen: #2f6feb;
@@ -57,7 +59,7 @@
     font: 700 15px var(--font); color: var(--ink); box-shadow: 0 2px 0 #c3c9e4; cursor: pointer; flex: none;
   }
 
-  .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+  .shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .game {
     display: flex; flex-direction: column; text-decoration: none; color: inherit;
     background: var(--card); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden;
@@ -73,6 +75,7 @@
   .thn .art { background: var(--thn-bg); }
   .bmx .art { background: var(--bmx-bg); }
   .cv .art { background: var(--cv-bg); }
+  .gh .art { background: var(--gh-bg); }
   .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .name { display: flex; align-items: baseline; gap: 8px; }
   .name h2 { margin: 0; font-size: 26px; line-height: 1.05; flex: 1; }
@@ -90,6 +93,19 @@
   .thn .play { background: var(--thn); color: #fff; }
   .bmx .play { background: var(--bmx); color: #fff; }
   .cv .play { background: var(--cv); color: #fff; }
+  .gh .play { background: var(--gh); color: #fff; }
+
+  /* Seven games: two columns with the last card lying wide, then 4 + 3 with the second row centred */
+  @media (min-width: 640px) and (max-width: 999px) {
+    .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .game:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+    .game:last-child:nth-child(odd) .art { flex: 0 0 calc(50% - 9px); border-bottom: 0; border-right: 3px solid var(--ink); }
+  }
+  @media (min-width: 1000px) {
+    .shelf { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .game { grid-column: span 2; }
+    .game:nth-child(5) { grid-column: 2 / span 2; }
+  }
 
   footer { text-align: center; font-size: 12.5px; color: #6f7a94; }
 
@@ -206,6 +222,17 @@
         <span class="play" data-t="play"></span>
       </div>
     </a>
+    <a class="game gh" href="/ghep-hinh/">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 150 150"><defs><clipPath id="ghA"><rect x="8" y="8" width="134" height="134" rx="8"/></clipPath><clipPath id="ghB"><path d="M75 75H100C104 75 104 70 101 67C96 58 120 58 115 67C112 70 112 75 116 75H142V142H75V116C75 112 70 112 67 115C58 120 58 96 67 101C70 104 75 104 75 100Z"/></clipPath><g id="ghS"><rect width="150" height="150" fill="#ffb27a"/><circle cx="106" cy="36" r="15" fill="#fff0b8"/><path d="M0 92V52q14-22 30 0l10 40zM112 92q4-40 20-42 14 2 18 20v22z" fill="#5a7096"/><rect y="90" width="150" height="60" fill="#1f8f94"/><path d="M84 122V60q-26 22-28 56zM89 122V64q26 20 28 50z" fill="#e4572e"/><path d="M50 121h76l-12 15H62z" fill="#7a2f22"/><path d="M14 108q6-5 12 0t12 0M20 130q6-5 12 0t12 0" fill="none" stroke="#a9dcd6" stroke-width="3" stroke-linecap="round"/></g></defs><rect x="3" y="3" width="144" height="144" rx="12" fill="#7a2942"/><g clip-path="url(#ghA)"><use href="#ghS"/><path d="M75 75H100C104 75 104 70 101 67C96 58 120 58 115 67C112 70 112 75 116 75H142V142H75V116C75 112 70 112 67 115C58 120 58 96 67 101C70 104 75 104 75 100Z" fill="#fff1ea"/><path d="M75 8V33C75 37 80 37 83 34C92 29 92 53 83 48C80 45 75 45 75 49V75M8 75H33C37 75 37 80 34 83C29 92 53 92 48 83C45 80 45 75 49 75H75" fill="none" stroke="#4b1a2c" stroke-width="2.5"/></g><g transform="translate(9 7) rotate(7 108 108)"><g clip-path="url(#ghB)"><use href="#ghS"/></g><path d="M75 75H100C104 75 104 70 101 67C96 58 120 58 115 67C112 70 112 75 116 75H142V142H75V116C75 112 70 112 67 115C58 120 58 96 67 101C70 104 75 104 75 100Z" fill="none" stroke="#4b1a2c" stroke-width="3" stroke-linejoin="round"/></g></svg>
+      </div>
+      <div class="body">
+        <div class="name"><h2 data-t="ghName"></h2><span class="ver" data-ver="ghep-hinh"></span></div>
+        <p class="desc" data-t="ghDesc"></p>
+        <ul class="facts"><li data-t="ghF1"></li><li data-t="ghF2"></li><li data-t="ghF3"></li></ul>
+        <span class="play" data-t="play"></span>
+      </div>
+    </a>
   </main>
 
   <footer id="foot">Father_AI · v1.0</footer>
@@ -214,7 +241,7 @@
 <script>
 (() => {
   'use strict';
-  const APP_VERSION = "1.4"; // bump on every update
+  const APP_VERSION = "1.5"; // bump on every update
   const I18N = {
     vi: {
       title: 'Trò chơi gia đình', sub: 'Các trò chơi trí tuệ nhỏ cho cả nhà. Chọn một trò để bắt đầu.',
@@ -231,6 +258,8 @@
       bmxF1: '1 người', bmxF2: 'Bàn 9×9, 5–7 màu', bmxF3: 'Có hướng dẫn và gợi ý',
       cvName: 'Cờ vua', cvDesc: 'Điều khiển đội quân của bạn và chiếu hết Vua đối phương.',
       cvF1: '2 người hoặc chơi với máy', cvF2: '3 mức: Dễ, Vừa, Khó', cvF3: 'Có hướng dẫn và gợi ý',
+      ghName: 'Ghép hình', ghDesc: 'Kéo từng mảnh vào khung để ghép lại bức tranh, dùng được cả ảnh của bạn.',
+      ghF1: '1 người', ghF2: '12 đến 80 mảnh', ghF3: 'Có hướng dẫn và gợi ý',
     },
     en: {
       title: 'Family games', sub: 'Small brain games for the whole family. Pick one to start.',
@@ -247,6 +276,8 @@
       bmxF1: '1 player', bmxF2: '9×9 board, 5–7 colours', bmxF3: 'Tutorial and hints',
       cvName: 'Chess', cvDesc: 'Lead your army and checkmate the enemy king.',
       cvF1: '2 players or vs computer', cvF2: '3 levels: easy to hard', cvF3: 'Tutorial and hints',
+      ghName: 'Jigsaw', ghDesc: 'Drag the pieces into the frame to rebuild the picture. Your own photo works too.',
+      ghF1: '1 player', ghF2: '12 to 80 pieces', ghF3: 'Tutorial and hints',
     },
     zh: {
       title: '家庭游戏', sub: '适合全家的益智小游戏。选一个开始吧。',
@@ -263,6 +294,8 @@
       bmxF1: '单人', bmxF2: '9×9 棋盘，5–7 色', bmxF3: '有教程和提示',
       cvName: '国际象棋', cvDesc: '指挥你的棋子，将死对方的王。',
       cvF1: '双人或人机', cvF2: '3 种难度', cvF3: '有教程和提示',
+      ghName: '拼图', ghDesc: '把碎片拖进画框，拼出完整图画，也可以用自己的照片。',
+      ghF1: '单人', ghF2: '12 到 80 片', ghF3: '有教程和提示',
     },
   };
   const LANGS = ['vi', 'en', 'zh'], LABEL = { vi: 'VI', en: 'EN', zh: '中' }, KEY = 'tro-choi-gia-dinh-lang';
