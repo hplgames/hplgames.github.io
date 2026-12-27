@@ -27,6 +27,8 @@
     --cv-bg: #cfddf0;
     --gh: #0c7f83;
     --gh-bg: #ffdfd6;
+    --x4: #c81e63;
+    --x4-bg: #fde6ee;
     --x: #ff5a36;
     --o: #1e88ff;
     --pen: #2f6feb;
@@ -76,6 +78,7 @@
   .bmx .art { background: var(--bmx-bg); }
   .cv .art { background: var(--cv-bg); }
   .gh .art { background: var(--gh-bg); }
+  .x4 .art { background: var(--x4-bg); }
   .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .name { display: flex; align-items: baseline; gap: 8px; }
   .name h2 { margin: 0; font-size: 26px; line-height: 1.05; flex: 1; }
@@ -94,17 +97,16 @@
   .bmx .play { background: var(--bmx); color: #fff; }
   .cv .play { background: var(--cv); color: #fff; }
   .gh .play { background: var(--gh); color: #fff; }
+  .x4 .play { background: var(--x4); color: #fff; }
 
-  /* Seven games: two columns with the last card lying wide, then 4 + 3 with the second row centred */
+  /* Two columns (a last odd card lies wide), then four columns */
   @media (min-width: 640px) and (max-width: 999px) {
     .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .game:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
     .game:last-child:nth-child(odd) .art { flex: 0 0 calc(50% - 9px); border-bottom: 0; border-right: 3px solid var(--ink); }
   }
   @media (min-width: 1000px) {
-    .shelf { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-    .game { grid-column: span 2; }
-    .game:nth-child(5) { grid-column: 2 / span 2; }
+    .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   footer { text-align: center; font-size: 12.5px; color: #6f7a94; }
@@ -233,6 +235,17 @@
         <span class="play" data-t="play"></span>
       </div>
     </a>
+    <a class="game x4" href="/xep-4/">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 150 150"><defs><g id="x4a"><circle cx="20" cy="20" r="19.6" fill="#d81f6c"/><circle cx="20" cy="20" r="16" fill="#fff"/><circle cx="17.3" cy="22.4" r="1.3" fill="#2a1626"/><circle cx="20.4" cy="14.9" r="1.3" fill="#2a1626"/><circle cx="23.8" cy="24.9" r="1.3" fill="#2a1626"/><circle cx="12.9" cy="18.7" r="1.3" fill="#2a1626"/><circle cx="26.8" cy="15.7" r="1.3" fill="#2a1626"/><circle cx="17.7" cy="28.5" r="1.3" fill="#2a1626"/><circle cx="15.6" cy="11.5" r="1.3" fill="#2a1626"/><circle cx="29.6" cy="23.5" r="1.3" fill="#2a1626"/><circle cx="10.0" cy="24.1" r="1.3" fill="#2a1626"/><circle cx="24.8" cy="9.7" r="1.3" fill="#2a1626"/><circle cx="23.6" cy="31.4" r="1.3" fill="#2a1626"/><circle cx="9.2" cy="13.7" r="1.3" fill="#2a1626"/><circle cx="32.7" cy="17.2" r="1.3" fill="#2a1626"/></g><g id="x4b"><circle cx="20" cy="20" r="19.6" fill="#e06a00"/><circle cx="20" cy="20" r="17" fill="#fff0cf"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(0 20 20)"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(45 20 20)"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(90 20 20)"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(135 20 20)"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(180 20 20)"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(225 20 20)"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(270 20 20)"/><path d="M20 17.4L15.6 6.6Q20 4.2 24.4 6.6Z" fill="#ff9320" transform="rotate(315 20 20)"/></g></defs><rect x="3" y="3" width="144" height="144" rx="14" fill="#1e6e54"/><circle cx="25.5" cy="25.5" r="14.5" fill="#fde6ee"/><circle cx="58.5" cy="25.5" r="14.5" fill="#fde6ee"/><circle cx="91.5" cy="25.5" r="14.5" fill="#fde6ee"/><use href="#x4a" transform="translate(110 11) scale(.725)"/><circle cx="25.5" cy="58.5" r="14.5" fill="#fde6ee"/><circle cx="58.5" cy="58.5" r="14.5" fill="#fde6ee"/><use href="#x4a" transform="translate(77 44) scale(.725)"/><use href="#x4b" transform="translate(110 44) scale(.725)"/><circle cx="25.5" cy="91.5" r="14.5" fill="#fde6ee"/><use href="#x4a" transform="translate(44 77) scale(.725)"/><use href="#x4b" transform="translate(77 77) scale(.725)"/><use href="#x4a" transform="translate(110 77) scale(.725)"/><use href="#x4a" transform="translate(11 110) scale(.725)"/><use href="#x4b" transform="translate(44 110) scale(.725)"/><use href="#x4b" transform="translate(77 110) scale(.725)"/><use href="#x4a" transform="translate(110 110) scale(.725)"/></svg>
+      </div>
+      <div class="body">
+        <div class="name"><h2 data-t="x4Name"></h2><span class="ver" data-ver="xep-4"></span></div>
+        <p class="desc" data-t="x4Desc"></p>
+        <ul class="facts"><li data-t="x4F1"></li><li data-t="x4F2"></li><li data-t="x4F3"></li></ul>
+        <span class="play" data-t="play"></span>
+      </div>
+    </a>
   </main>
 
   <footer id="foot">Father_AI · v1.0</footer>
@@ -241,13 +254,13 @@
 <script>
 (() => {
   'use strict';
-  const APP_VERSION = "1.5"; // bump on every update
+  const APP_VERSION = "1.6"; // bump on every update
   const I18N = {
     vi: {
       title: 'Trò chơi gia đình', sub: 'Các trò chơi trí tuệ nhỏ cho cả nhà. Chọn một trò để bắt đầu.',
       play: 'Chơi ngay', lang: 'Đổi ngôn ngữ',
       caroName: 'Cờ Caro', caroDesc: 'Xếp 3 hoặc 5 quân liên tiếp trước bạn để thắng.',
-      caroF1: '2 người hoặc chơi với máy', caroF2: 'Bàn 3×3 và 15×15', caroF3: '6 hình nền',
+      caroF1: '2 người hoặc chơi với máy', caroF2: 'Bàn 3×3 và 15×15', caroF3: 'Chơi online qua link',
       sudokuName: 'Sudoku', sudokuDesc: 'Điền số sao cho mỗi hàng, cột và khối đủ số, không lặp.',
       sudokuF1: '1 người', sudokuF2: 'Bàn 4×4, 6×6, 9×9', sudokuF3: 'Có hướng dẫn và gợi ý',
       oaqName: 'Ô ăn quan', oaqDesc: 'Trò chơi dân gian: rải quân, ăn quân, ai ăn được nhiều điểm hơn thì thắng.',
@@ -257,15 +270,17 @@
       bmxName: 'Bi màu xếp hàng', bmxDesc: 'Đưa bi theo đường trống, xếp 5 viên cùng màu thành hàng để nổ và ghi điểm.',
       bmxF1: '1 người', bmxF2: 'Bàn 9×9, 5–7 màu', bmxF3: 'Có hướng dẫn và gợi ý',
       cvName: 'Cờ vua', cvDesc: 'Điều khiển đội quân của bạn và chiếu hết Vua đối phương.',
-      cvF1: '2 người hoặc chơi với máy', cvF2: '3 mức: Dễ, Vừa, Khó', cvF3: 'Có hướng dẫn và gợi ý',
+      cvF1: '2 người hoặc chơi với máy', cvF2: '3 mức: Dễ, Vừa, Khó', cvF3: 'Chơi online qua link',
       ghName: 'Ghép hình', ghDesc: 'Kéo từng mảnh vào khung để ghép lại bức tranh, dùng được cả ảnh của bạn.',
       ghF1: '1 người', ghF2: '12 đến 80 mảnh', ghF3: 'Có hướng dẫn và gợi ý',
+      x4Name: 'Thả quân xếp 4', x4Desc: 'Thả quân vào cột, ai xếp được 4 quân thẳng hàng trước là thắng.',
+      x4F1: '2 người hoặc chơi với máy', x4F2: 'Có hướng dẫn và gợi ý', x4F3: 'Chơi online qua link',
     },
     en: {
       title: 'Family games', sub: 'Small brain games for the whole family. Pick one to start.',
       play: 'Play', lang: 'Change language',
       caroName: 'Tic-tac-toe & Gomoku', caroDesc: 'Get 3 or 5 in a row before the other player.',
-      caroF1: '2 players or vs computer', caroF2: '3×3 and 15×15 boards', caroF3: '6 backgrounds',
+      caroF1: '2 players or vs computer', caroF2: '3×3 and 15×15 boards', caroF3: 'Online with a link',
       sudokuName: 'Sudoku', sudokuDesc: 'Fill every row, column and box with each number once.',
       sudokuF1: '1 player', sudokuF2: '4×4, 6×6, 9×9 boards', sudokuF3: 'Tutorial and hints',
       oaqName: 'O An Quan', oaqDesc: 'A Vietnamese folk game: sow seeds, capture seeds, highest score wins.',
@@ -275,15 +290,17 @@
       bmxName: 'Marble Lines', bmxDesc: 'Move marbles along free paths and line up 5 of a colour to pop them.',
       bmxF1: '1 player', bmxF2: '9×9 board, 5–7 colours', bmxF3: 'Tutorial and hints',
       cvName: 'Chess', cvDesc: 'Lead your army and checkmate the enemy king.',
-      cvF1: '2 players or vs computer', cvF2: '3 levels: easy to hard', cvF3: 'Tutorial and hints',
+      cvF1: '2 players or vs computer', cvF2: '3 levels: easy to hard', cvF3: 'Online with a link',
       ghName: 'Jigsaw', ghDesc: 'Drag the pieces into the frame to rebuild the picture. Your own photo works too.',
       ghF1: '1 player', ghF2: '12 to 80 pieces', ghF3: 'Tutorial and hints',
+      x4Name: 'Drop Four', x4Desc: 'Drop pieces into the columns and be first to line up 4.',
+      x4F1: '2 players or vs computer', x4F2: 'Tutorial and hints', x4F3: 'Online with a link',
     },
     zh: {
       title: '家庭游戏', sub: '适合全家的益智小游戏。选一个开始吧。',
       play: '开始玩', lang: '切换语言',
       caroName: '井字棋·五子棋', caroDesc: '先连成 3 子或 5 子的一方获胜。',
-      caroF1: '双人或人机', caroF2: '3×3 和 15×15', caroF3: '6 种背景',
+      caroF1: '双人或人机', caroF2: '3×3 和 15×15', caroF3: '发链接在线玩',
       sudokuName: '数独', sudokuDesc: '让每行、每列、每宫的数字都齐全且不重复。',
       sudokuF1: '单人', sudokuF2: '4×4、6×6、9×9', sudokuF3: '有教程和提示',
       oaqName: '吃官棋', oaqDesc: '越南民间游戏：播种、吃子，得分高者胜。',
@@ -293,9 +310,11 @@
       bmxName: '彩珠连线', bmxDesc: '沿空格移动珠子，5 颗同色连成一线就消除得分。',
       bmxF1: '单人', bmxF2: '9×9 棋盘，5–7 色', bmxF3: '有教程和提示',
       cvName: '国际象棋', cvDesc: '指挥你的棋子，将死对方的王。',
-      cvF1: '双人或人机', cvF2: '3 种难度', cvF3: '有教程和提示',
+      cvF1: '双人或人机', cvF2: '3 种难度', cvF3: '发链接在线玩',
       ghName: '拼图', ghDesc: '把碎片拖进画框，拼出完整图画，也可以用自己的照片。',
       ghF1: '单人', ghF2: '12 到 80 片', ghF3: '有教程和提示',
+      x4Name: '四子连线', x4Desc: '把棋子放入各列，先把 4 个连成一线的人获胜。',
+      x4F1: '双人或人机', x4F2: '有教程和提示', x4F3: '发链接在线玩',
     },
   };
   const LANGS = ['vi', 'en', 'zh'], LABEL = { vi: 'VI', en: 'EN', zh: '中' }, KEY = 'tro-choi-gia-dinh-lang';

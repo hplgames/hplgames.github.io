@@ -9,6 +9,7 @@ Trang menu chung cho các trò chơi trí tuệ nhỏ của cả nhà: https://h
 - Bi màu xếp hàng: https://hplgames.github.io/bi-mau-xep-hang/
 - Cờ vua: https://hplgames.github.io/co-vua/
 - Ghép hình: https://hplgames.github.io/ghep-hinh/
+- Thả quân xếp 4: https://hplgames.github.io/xep-4/
 
 Mỗi trò chơi nằm trong kho riêng. Thêm trò mới: tạo kho mới, bật GitHub Pages, rồi thêm một thẻ vào `index.html` ở đây.
 
