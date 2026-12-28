@@ -11,6 +11,7 @@ Trang menu chung cho các trò chơi nhỏ của cả nhà: https://hplgames.git
 - Ghép hình: https://hplgames.github.io/ghep-hinh/
 - Thả quân xếp 4: https://hplgames.github.io/xep-4/
 - Bắn ong: https://hplgames.github.io/ban-ong/
+- Tí hon vượt bếp: https://hplgames.github.io/ti-hon/
 
 Mỗi trò chơi nằm trong kho riêng. Thêm trò mới: tạo kho mới, bật GitHub Pages, rồi thêm một thẻ vào `index.html` ở đây.
 
