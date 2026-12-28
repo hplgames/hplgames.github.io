@@ -29,6 +29,8 @@
     --gh-bg: #ffdfd6;
     --x4: #c81e63;
     --x4-bg: #fde6ee;
+    --bo: #14606a;
+    --bo-bg: #0d3b45;
     --x: #ff5a36;
     --o: #1e88ff;
     --pen: #2f6feb;
@@ -79,6 +81,7 @@
   .cv .art { background: var(--cv-bg); }
   .gh .art { background: var(--gh-bg); }
   .x4 .art { background: var(--x4-bg); }
+  .bo .art { background: var(--bo-bg); }
   .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .name { display: flex; align-items: baseline; gap: 8px; }
   .name h2 { margin: 0; font-size: 26px; line-height: 1.05; flex: 1; }
@@ -98,15 +101,16 @@
   .cv .play { background: var(--cv); color: #fff; }
   .gh .play { background: var(--gh); color: #fff; }
   .x4 .play { background: var(--x4); color: #fff; }
+  .bo .play { background: var(--bo); color: #fff; }
 
-  /* Two columns (a last odd card lies wide), then four columns */
+  /* Two columns (a last odd card lies wide), then three columns */
   @media (min-width: 640px) and (max-width: 999px) {
     .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .game:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
     .game:last-child:nth-child(odd) .art { flex: 0 0 calc(50% - 9px); border-bottom: 0; border-right: 3px solid var(--ink); }
   }
   @media (min-width: 1000px) {
-    .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   footer { text-align: center; font-size: 12.5px; color: #6f7a94; }
@@ -246,6 +250,17 @@
         <span class="play" data-t="play"></span>
       </div>
     </a>
+    <a class="game bo" href="/ban-ong/">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 150 150"><g transform="translate(30 32) scale(.8)"><g fill="#e8fbff" fill-opacity=".88"><ellipse cx="-15" cy="-13" rx="13" ry="9" transform="rotate(28 -15 -13)"/><ellipse cx="15" cy="-13" rx="13" ry="9" transform="rotate(-28 15 -13)"/></g><path d="M-5 20 0 28 5 20z" fill="#3a2206"/><ellipse cy="4" rx="15" ry="18" fill="#ffbe2e"/><path d="M-14.6 6h29.2q-.3 4-1.8 7h-25.6q-1.5-3-1.8-7zM-10 17h20q-4 5-10 5t-10-5z" fill="#3a2206"/><circle cx="-6" cy="-4" r="4" fill="#fff"/><circle cx="6" cy="-4" r="4" fill="#fff"/><circle cx="-5.5" cy="-3" r="2" fill="#3a2206"/><circle cx="5.5" cy="-3" r="2" fill="#3a2206"/><path d="M-6-13q-2-8-8-8M6-13q2-8 8-8" stroke="#3a2206" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(75 28) scale(.8)"><g fill="#ffe3ea" fill-opacity=".92"><path d="M-8-6-29-20-25 0z"/><path d="M8-6 29-20 25 0z"/></g><path d="M-5 19 0 30 5 19z" fill="#3a2206"/><path d="M0-15Q18-13 15 5 12 20 0 23-12 20-15 5-18-13 0-15z" fill="#ff7a3c"/><path d="M-15 4h30l-1.5 6h-27zM-11 15h22q-5 7-11 8-6-1-11-8z" fill="#3a2206"/><path d="M-15-5Q-14-21 0-22 14-21 15-5 0-11-15-5z" fill="#2b8a6d"/><path d="M-3-22 0-29 3-22z" fill="#ffbe2e"/><path d="M-10-3-3 0M10-3 3 0" stroke="#3a2206" stroke-width="2.5" stroke-linecap="round"/><circle cx="-6" cy="1" r="2.2" fill="#fff"/><circle cx="6" cy="1" r="2.2" fill="#fff"/></g><g transform="translate(120 32) scale(.8)"><g fill="#e8fbff" fill-opacity=".88"><ellipse cx="-15" cy="-13" rx="13" ry="9" transform="rotate(28 -15 -13)"/><ellipse cx="15" cy="-13" rx="13" ry="9" transform="rotate(-28 15 -13)"/></g><path d="M-5 20 0 28 5 20z" fill="#3a2206"/><ellipse cy="4" rx="15" ry="18" fill="#ffbe2e"/><path d="M-14.6 6h29.2q-.3 4-1.8 7h-25.6q-1.5-3-1.8-7zM-10 17h20q-4 5-10 5t-10-5z" fill="#3a2206"/><circle cx="-6" cy="-4" r="4" fill="#fff"/><circle cx="6" cy="-4" r="4" fill="#fff"/><circle cx="-5.5" cy="-3" r="2" fill="#3a2206"/><circle cx="5.5" cy="-3" r="2" fill="#3a2206"/><path d="M-6-13q-2-8-8-8M6-13q2-8 8-8" stroke="#3a2206" stroke-width="2" fill="none" stroke-linecap="round"/></g><path d="M75 56q5 9 4 13a4.5 4.5 0 0 1-8 0q-1-4 4-13z" fill="#c9f6ff"/><path d="M75 78q5 9 4 13a4.5 4.5 0 0 1-8 0q-1-4 4-13z" fill="#c9f6ff"/><g transform="translate(75 120) scale(1.02)"><g ><g fill="#7fe3c0"><path d="M-2-8-29-15Q-31-7-26-5L-2-3z"/><path d="M2-8 29-15Q31-7 26-5L2-3z"/></g><g fill="#ff8f70"><path d="M-2-1-25 3Q-26 11-20 11L-2 4z"/><path d="M2-1 25 3Q26 11 20 11L2 4z"/></g><path d="M-19-11-17-6M19-11 17-6M-17 4-15 9M17 4 15 9" stroke="#fff7dc" stroke-width="2.5"/></g><rect x="-3" y="-9" width="6" height="37" rx="3" fill="#f0c56a"/><path d="M-3 9h6M-3 16h6M-3 23h6" stroke="#a5671b" stroke-width="1.8"/><path d="M0-29 3-19H-3z" fill="#f0c56a"/><circle cx="-5" cy="-15" r="5.5" fill="#e8404f"/><circle cx="5" cy="-15" r="5.5" fill="#e8404f"/><circle cx="-6.5" cy="-17" r="1.8" fill="#fff"/><circle cx="3.5" cy="-17" r="1.8" fill="#fff"/></g></svg>
+      </div>
+      <div class="body">
+        <div class="name"><h2 data-t="boName"></h2><span class="ver" data-ver="ban-ong"></span></div>
+        <p class="desc" data-t="boDesc"></p>
+        <ul class="facts"><li data-t="boF1"></li><li data-t="boF2"></li><li data-t="boF3"></li></ul>
+        <span class="play" data-t="play"></span>
+      </div>
+    </a>
   </main>
 
   <footer id="foot">Father_AI · v1.0</footer>
@@ -254,10 +269,10 @@
 <script>
 (() => {
   'use strict';
-  const APP_VERSION = "1.6"; // bump on every update
+  const APP_VERSION = "1.7"; // bump on every update
   const I18N = {
     vi: {
-      title: 'Trò chơi gia đình', sub: 'Các trò chơi trí tuệ nhỏ cho cả nhà. Chọn một trò để bắt đầu.',
+      title: 'Trò chơi gia đình', sub: 'Các trò chơi nhỏ cho cả nhà. Chọn một trò để bắt đầu.',
       play: 'Chơi ngay', lang: 'Đổi ngôn ngữ',
       caroName: 'Cờ Caro', caroDesc: 'Xếp 3 hoặc 5 quân liên tiếp trước bạn để thắng.',
       caroF1: '2 người hoặc chơi với máy', caroF2: 'Bàn 3×3 và 15×15', caroF3: 'Chơi online qua link',
@@ -275,9 +290,11 @@
       ghF1: '1 người', ghF2: '12 đến 80 mảnh', ghF3: 'Có hướng dẫn và gợi ý',
       x4Name: 'Thả quân xếp 4', x4Desc: 'Thả quân vào cột, ai xếp được 4 quân thẳng hàng trước là thắng.',
       x4F1: '2 người hoặc chơi với máy', x4F2: 'Có hướng dẫn và gợi ý', x4F3: 'Chơi online qua link',
+      boName: 'Bắn ong', boDesc: 'Lái chuồn chuồn tre hoặc phi thuyền, bắn giọt sương vào đàn ong đang lao xuống.',
+      boF1: '1 người hoặc 2 người thay phiên', boF2: '3 mức: Dễ, Vừa, Khó', boF3: 'Có hướng dẫn',
     },
     en: {
-      title: 'Family games', sub: 'Small brain games for the whole family. Pick one to start.',
+      title: 'Family games', sub: 'Small games for the whole family. Pick one to start.',
       play: 'Play', lang: 'Change language',
       caroName: 'Tic-tac-toe & Gomoku', caroDesc: 'Get 3 or 5 in a row before the other player.',
       caroF1: '2 players or vs computer', caroF2: '3×3 and 15×15 boards', caroF3: 'Online with a link',
@@ -295,9 +312,11 @@
       ghF1: '1 player', ghF2: '12 to 80 pieces', ghF3: 'Tutorial and hints',
       x4Name: 'Drop Four', x4Desc: 'Drop pieces into the columns and be first to line up 4.',
       x4F1: '2 players or vs computer', x4F2: 'Tutorial and hints', x4F3: 'Online with a link',
+      boName: 'Bee Blaster', boDesc: 'Fly a bamboo dragonfly or a rocket and shoot dew drops at the swooping bees.',
+      boF1: '1 player or 2 taking turns', boF2: '3 levels: easy to hard', boF3: 'With a tutorial',
     },
     zh: {
-      title: '家庭游戏', sub: '适合全家的益智小游戏。选一个开始吧。',
+      title: '家庭游戏', sub: '适合全家的小游戏。选一个开始吧。',
       play: '开始玩', lang: '切换语言',
       caroName: '井字棋·五子棋', caroDesc: '先连成 3 子或 5 子的一方获胜。',
       caroF1: '双人或人机', caroF2: '3×3 和 15×15', caroF3: '发链接在线玩',
@@ -315,6 +334,8 @@
       ghF1: '单人', ghF2: '12 到 80 片', ghF3: '有教程和提示',
       x4Name: '四子连线', x4Desc: '把棋子放入各列，先把 4 个连成一线的人获胜。',
       x4F1: '双人或人机', x4F2: '有教程和提示', x4F3: '发链接在线玩',
+      boName: '打蜜蜂', boDesc: '驾驶竹蜻蜓或飞船，用露珠射击俯冲下来的蜂群。',
+      boF1: '单人或双人轮流', boF2: '3 种难度', boF3: '有教程',
     },
   };
   const LANGS = ['vi', 'en', 'zh'], LABEL = { vi: 'VI', en: 'EN', zh: '中' }, KEY = 'tro-choi-gia-dinh-lang';
